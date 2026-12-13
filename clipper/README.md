@@ -67,3 +67,10 @@ esclamativi/domande e se c'è un "climax" a metà. Prende i migliori senza sovra
   volentieri). Caricare contenuti altrui senza permesso porta a strike per copyright.
 - YouTube può negare la monetizzazione per "contenuti riutilizzati": titoli tuoi, sottotitoli
   e tagli fatti bene aiutano a mostrare che c'è un lavoro di montaggio.
+
+## Usarlo anche fuori da YouTube
+- **TikTok**: per il programma a pagamento (Creator Rewards) contano solo video **oltre 1 minuto**:
+  `python clipper.py LINK --min 61 --max 90`
+- **Instagram Reels / Facebook**: carica gli stessi file, vanno bene così.
+- **Campagne a visualizzazioni** (es. Content Rewards): leggi le regole della campagna (durata,
+  testo, hashtag) e imposta `--min/--max` e `--badge ""` se chiedono niente loghi tuoi.

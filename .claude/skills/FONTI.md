@@ -1,10 +1,14 @@
-# Skill installate
+# Skill installate (selezione)
 
-| skill | fonte | commit |
-|---|---|---|
-| obra_superpowers | https://github.com/obra/superpowers | 522986d |
-| coreyhaines31_marketingskills | https://github.com/coreyhaines31/marketingskills | 64d38bd |
-| hardikpandya_stop-slop | https://github.com/hardikpandya/stop-slop | 8da1f03 |
-| nextlevelbuilder_ui-ux-pro-max-skill | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | a1f412b |
-| remotion-dev_skills | https://github.com/remotion-dev/skills | 95b307d |
-| NeoLabHQ_context-engineering-kit | https://github.com/NeoLabHQ/context-engineering-kit | 65cedb2 |
+Tenute solo quelle utili per Shorts, social e per vendere il servizio di clipping.
+Per riaggiungerne altre: copiare la cartella da questi repo dentro `.claude/skills/`.
+
+| skill | fonte |
+|---|---|
+| brainstorming, writing-plans, systematic-debugging, verification-before-completion | https://github.com/obra/superpowers |
+| product-marketing, social, video, content-strategy, copywriting, marketing-ideas, offers, cold-email | https://github.com/coreyhaines31/marketingskills |
+| stop-slop | https://github.com/hardikpandya/stop-slop |
+
+Tolte per risparmiare memoria (reinstallabili): resto di Superpowers e Marketing Skills,
+UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill), Remotion (remotion-dev/skills),
+Context Engineering (NeoLabHQ/context-engineering-kit).
