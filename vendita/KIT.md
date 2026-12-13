@@ -6,7 +6,7 @@ Sostituisci [NOME] con il nome d'arte e [DISCORD] con il tuo contatto.
 
 ## 1. Prezzi
 
-**Per streamer italiani (pagamento su PayPal del genitore)**
+**Per streamer italiani (pagamento su PayPal)**
 
 | Pacchetto | Cosa include | Prezzo |
 |---|---|---|
@@ -55,7 +55,7 @@ Si paga a inizio mese. Una modifica gratis per clip.
 
 ---
 
-## 4. Fiverr (account intestato al genitore, in inglese)
+## 4. Fiverr (in inglese)
 
 **Titolo del servizio**
 

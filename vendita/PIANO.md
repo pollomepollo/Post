@@ -9,7 +9,7 @@ Tre fonti di guadagno, stesso lavoro (il clipper):
 
 ## Giorni 1-2: preparazione
 
-- [ ] **Parla con il genitore.** Gli serve: un PayPal suo, aprire l'account Fiverr a suo nome, dare il consenso su Content Rewards.
+- [ ] **PayPal** pronto per ricevere i pagamenti.
 - [ ] **Scegli il nome d'arte** e crea una **email nuova** con quel nome.
 - [ ] Crea con quel nome: **TikTok, YouTube, Instagram, Discord**. Niente foto tua, niente nome vero.
 - [ ] **Installa il clipper** sul PC (guida in `clipper/README.md`) e prova con un video qualsiasi.
@@ -17,13 +17,13 @@ Tre fonti di guadagno, stesso lavoro (il clipper):
 ## Giorni 3-7: si parte
 
 **Content Rewards**
-- [ ] Iscriviti su contentrewards.com con il consenso del genitore.
+- [ ] Iscriviti su contentrewards.com.
 - [ ] Scegli 2-3 campagne: gaming o streamer, budget ancora alto, aperte da poco.
 - [ ] Mandami uno screenshot delle regole: adatto il clipper a ognuna.
 - [ ] Pubblica **3 clip al giorno** sui tuoi 3 account e invia i link alla campagna.
 
 **Fiverr**
-- [ ] Il genitore apre l'account; tu compili il servizio con i testi di `KIT.md`.
+- [ ] Apri l'account e compila il servizio con i testi di `KIT.md`.
 - [ ] Carica 3 dei tuoi Short migliori come esempi.
 
 ## Ogni giorno (circa 1 ora)
@@ -56,5 +56,5 @@ Tre fonti di guadagno, stesso lavoro (il clipper):
 ## Regole d'oro
 
 - Non pagare mai per iscriverti o per "corsi".
-- Non dare mai dati personali o del genitore a chi te li chiede in privato.
+- Non dare mai dati personali a chi te li chiede in privato.
 - Ritira i soldi appena puoi, non lasciarli sui siti.

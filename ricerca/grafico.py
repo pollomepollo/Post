@@ -35,7 +35,7 @@ ax.legend(loc="upper right",bbox_to_anchor=(1,0.86),frameon=False,fontsize=9)
 ax.set_xlim(0,18); ax.set_ylim(0,62)
 ax.set_xlabel("Settimane prima del primo euro",color="#666666")
 ax.set_ylabel("Probabilità di arrivare a 1.000 € in 3 mesi (%)",color="#666666")
-ax.set_title("Quale strada rende di più, con più probabilità?\nminorenne · tutto online e anonimo · 0 € di spese · pagamenti a un adulto",
+ax.set_title("Quale strada rende di più, con più probabilità?\ntutto online · anonimo · 0 € di spese",
              loc="left",fontsize=12,color="#191919")
 for s in ["top","right"]: ax.spines[s].set_visible(False)
 for s in ["left","bottom"]: ax.spines[s].set_color("#cccccc")
