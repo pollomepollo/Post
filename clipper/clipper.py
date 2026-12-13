@@ -199,6 +199,69 @@ def trova_momenti(segmenti, vol, quanti, dmin, dmax):
     return scelti
 
 
+# ---------------------------------------------------------------- facecam
+ALTO_FACCIA = 760          # altezza della parte con la faccia (il resto è gioco)
+
+
+def trova_facecam(video, inizio, fine, campioni=24):
+    """Cerca la faccia dello streamer in alcuni fotogrammi del clip.
+    Ritorna il riquadro [x, y, w, h] in pixel del video originale, o None."""
+    try:
+        import cv2
+    except ImportError:
+        print("  (manca opencv: pip install \"opencv-python-headless<5\" - uso layout sfocato)")
+        return None
+    rilevatore = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    cap = cv2.VideoCapture(str(video))
+    lw, lh = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+    volti = []
+    for k in range(campioni):
+        cap.set(cv2.CAP_PROP_POS_MSEC, (inizio + (fine - inizio) * (k + 0.5) / campioni) * 1000)
+        ok, img = cap.read()
+        if not ok:
+            continue
+        grigio = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        min_lato = int(lh * 0.04)
+        for (x, y, w, h) in rilevatore.detectMultiScale(grigio, 1.1, 6, minSize=(min_lato, min_lato)):
+            volti.append((x + w / 2, y + h / 2, w))
+    cap.release()
+    if not volti:
+        return None
+    # tiene il volto che compare più spesso nello stesso punto (la facecam è ferma)
+    def vicini(v):
+        return [u for u in volti if abs(u[0] - v[0]) < v[2] and abs(u[1] - v[1]) < v[2]]
+    gruppo = max((vicini(v) for v in volti), key=len)
+    if len(gruppo) < max(3, campioni // 6):
+        return None
+    gruppo.sort()
+    cx = sorted(u[0] for u in gruppo)[len(gruppo) // 2]
+    cy = sorted(u[1] for u in gruppo)[len(gruppo) // 2]
+    lato = sorted(u[2] for u in gruppo)[len(gruppo) // 2]
+    # riquadro attorno al volto con le proporzioni della parte alta (1080 x ALTO_FACCIA)
+    w = min(lato * 2.7, lw)
+    h = w * ALTO_FACCIA / W
+    if h > lh:
+        h = lh
+        w = h * W / ALTO_FACCIA
+    x = min(max(cx - w / 2, 0), lw - w)
+    y = min(max(cy - h * 0.5, 0), lh - h)
+    pari = lambda n: int(n) // 2 * 2
+    return [pari(x), pari(y), pari(w), pari(h)]
+
+
+def salva_anteprima_faccia(video, momenti, uscita):
+    """Salva un fotogramma con un rettangolo verde dove è stata trovata la facecam."""
+    m = next((m for m in momenti if m.get("faccia")), None)
+    if not m:
+        return
+    x, y, w, h = m["faccia"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(m["inizio"] + 1), "-i", str(video),
+                    "-frames:v", "1", "-vf", f"drawbox=x={x}:y={y}:w={w}:h={h}:color=lime:t=6",
+                    str(uscita)], check=False)
+    print(f"  Facecam trovata in {x},{y},{w},{h}: controlla {uscita.name}")
+    print("  Se è sbagliata rilancia con --faccia x,y,larghezza,altezza")
+
+
 # ---------------------------------------------------------------- 4. montaggio
 def t_ass(sec):
     sec = max(sec, 0)
@@ -219,7 +282,11 @@ def crea_ass(clip, segmenti, impostazioni, file_ass):
     rosa = "&H006A1BD6"
 
     # posizioni verticali (y del centro) a seconda del layout
-    if layout == "sfocato":
+    y_firma, y_badge = 1660, 1740
+    if layout == "faccia":
+        y_titolo, y_sub = 200, ALTO_FACCIA
+        y_firma, y_badge = 1770, 1845
+    elif layout == "sfocato":
         y_titolo, y_sub = 420, 1430
     else:
         y_titolo, y_sub = 330, 1350
@@ -247,13 +314,16 @@ def crea_ass(clip, segmenti, impostazioni, file_ass):
         testo_t = " ".join(parole_t[:meta]) + r"\N{\c" + giallo + "}" + " ".join(parole_t[meta:])
     else:
         testo_t = r"{\c" + giallo + "}" + " ".join(parole_t)
-    righe.append(f"Dialogue: 2,0:00:00.00,{fine_tutto},Titolo,,0,0,0,,{{\\pos({W//2},{y_titolo})}}{testo_t}")
+    # con la facecam il titolo resta solo all'inizio (gancio), poi lascia vedere la faccia
+    fine_titolo = t_ass(min(4.0, durata)) if layout == "faccia" else fine_tutto
+    effetto = r"{\fad(0,400)}" if layout == "faccia" else ""
+    righe.append(f"Dialogue: 2,0:00:00.00,{fine_titolo},Titolo,,0,0,0,,{{\\pos({W//2},{y_titolo})}}{effetto}{testo_t}")
 
     # firma in basso
     if impostazioni["streamer"]:
-        righe.append(f"Dialogue: 2,0:00:00.00,{fine_tutto},Firma,,0,0,0,,{{\\pos({W//2},1660)}}{esc(impostazioni['streamer'])} su Twitch")
+        righe.append(f"Dialogue: 2,0:00:00.00,{fine_tutto},Firma,,0,0,0,,{{\\pos({W//2},{y_firma})}}{esc(impostazioni['streamer'])} su Twitch")
     if impostazioni["badge"]:
-        righe.append(f"Dialogue: 2,0:00:00.00,{fine_tutto},Badge,,0,0,0,,{{\\pos({W//2},1740)}}{esc(impostazioni['badge'].upper())}")
+        righe.append(f"Dialogue: 2,0:00:00.00,{fine_tutto},Badge,,0,0,0,,{{\\pos({W//2},{y_badge})}}{esc(impostazioni['badge'].upper())}")
 
     # sottotitoli parola per parola, gruppi di max 3 parole, parola attuale gialla e più grande
     parole = [p for s in segmenti for p in s["parole"]
@@ -289,9 +359,23 @@ def crea_ass(clip, segmenti, impostazioni, file_ass):
 
 
 def monta(video, clip, segmenti, impostazioni, uscita):
+    impostazioni = dict(impostazioni)
+    faccia = clip.get("faccia")
+    if impostazioni["layout"] == "faccia" and not faccia:
+        print("  ! facecam non trovata in questo clip: uso lo sfondo sfocato")
+        impostazioni["layout"] = "sfocato"
     with tempfile.TemporaryDirectory() as tmp:
         crea_ass(clip, segmenti, impostazioni, Path(tmp) / "sub.ass")
-        if impostazioni["layout"] == "sfocato":
+        if impostazioni["layout"] == "faccia":
+            fx, fy, fw, fh = faccia
+            basso = H - ALTO_FACCIA
+            filtro = (
+                f"[0:v]split[a][b];"
+                f"[a]crop={fw}:{fh}:{fx}:{fy},scale={W}:{ALTO_FACCIA}[su];"
+                f"[b]crop='trunc(ih*{W}/{basso}/2)*2':ih:'(iw-ow)/2':0,scale={W}:{basso}[giu];"
+                f"[su][giu]vstack,ass=sub.ass,setsar=1[v]"
+            )
+        elif impostazioni["layout"] == "sfocato":
             filtro = (
                 f"[0:v]split[a][b];"
                 f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
@@ -337,8 +421,11 @@ def main():
     ap.add_argument("--modello", default="small",
                     help="modello Whisper: tiny, base, small, medium (più grande = più preciso e lento)")
     ap.add_argument("--lingua", default="it")
-    ap.add_argument("--layout", choices=["sfocato", "pieno"], default="sfocato",
-                    help="sfocato = video intero con sfondo sfocato; pieno = ritaglio verticale")
+    ap.add_argument("--layout", choices=["faccia", "sfocato", "pieno"], default="faccia",
+                    help="faccia = facecam sopra e gioco sotto; sfocato = video intero con sfondo sfocato; "
+                         "pieno = ritaglio verticale")
+    ap.add_argument("--faccia", help="posizione della facecam in pixel: x,y,larghezza,altezza "
+                                     "(se la ricerca automatica sbaglia)")
     ap.add_argument("--streamer", default="", help="nome mostrato in basso ('X su Twitch')")
     ap.add_argument("--badge", default="LIVE PAZZE", help="scritta nel riquadro rosa ('' per toglierla)")
     ap.add_argument("--font", default="Arial")
@@ -365,6 +452,11 @@ def main():
     momenti = trova_momenti(segmenti, vol, a.clip, a.min, a.max)
     if not momenti:
         sys.exit("Nessun momento trovato: prova a ridurre --min o aumentare --max.")
+    if a.layout == "faccia":
+        fissa = [int(n) for n in a.faccia.split(",")] if a.faccia else None
+        for m in momenti:
+            m["faccia"] = fissa or trova_facecam(video, m["inizio"], m["fine"])
+        salva_anteprima_faccia(video, momenti, cartella / "facecam-anteprima.jpg")
 
     progetto = {
         "video": str(Path(video).resolve()),

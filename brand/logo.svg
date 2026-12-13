@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF2D7A"/><stop offset="1" stop-color="#FF8A00"/>
+    </linearGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="512">
+      <rect width="400" height="400" fill="#fff"/>
+      <path d="M234 75 L166 325" stroke="#000" stroke-width="27" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="1160" height="400" fill="#111116"/>
+  <g mask="url(#cut)">
+    <path d="M75 209 C 106 131, 153 131, 184 200 S 262 269, 325 184" fill="none"
+          stroke="url(#g)" stroke-width="44" stroke-linecap="round"/>
+  </g>
+  <text x="380" y="252" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="170"
+        letter-spacing="-6" fill="#ffffff">cut<tspan fill="url(#g)">wave</tspan></text>
+</svg>

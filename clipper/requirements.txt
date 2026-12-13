@@ -1,2 +1,3 @@
 openai-whisper
 yt-dlp
+opencv-python-headless<5

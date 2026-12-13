@@ -46,7 +46,10 @@ fa più differenza nelle visualizzazioni.
 | `--clip 8` | quanti Shorts creare (default 5) |
 | `--min 15 --max 45` | durata minima e massima in secondi |
 | `--modello base` | più veloce ma sbaglia di più. `small` (default) è un buon compromesso, `medium` più preciso ma lento |
-| `--layout pieno` | ritaglio verticale a tutto schermo invece dello sfondo sfocato |
+| `--layout faccia` | (predefinito) facecam in alto, gioco sotto, sottotitoli in mezzo |
+| `--faccia 20,180,180,128` | posizione della facecam se quella automatica sbaglia (guarda `facecam-anteprima.jpg`) |
+| `--layout sfocato` | video intero al centro con sfondo sfocato |
+| `--layout pieno` | ritaglio verticale a tutto schermo |
 | `--badge ""` | toglie il riquadro LIVE PAZZE |
 | `--solo-trova` | trova i momenti e scrive `progetto.json` senza montare |
 
